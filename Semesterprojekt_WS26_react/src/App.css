@@ -1,0 +1,80 @@
+header {
+  padding: 24px 0 8px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ansicht {
+  border: 1px solid #d9d9de;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+}
+
+.ansicht h2 {
+  margin-top: 0;
+}
+
+.suchzeile {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+.werk-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.werk-liste li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.werk-detail {
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.werk-detail p {
+  margin: 4px 0;
+}
+
+.datenauswertung {
+  min-height: 160px;
+  border: 1px dashed #d9d9de;
+  border-radius: 6px;
+}
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+}
+
+.formular label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formular label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+}
+
+.formular button {
+  align-self: flex-start;
+  padding: 8px 16px;
+}
