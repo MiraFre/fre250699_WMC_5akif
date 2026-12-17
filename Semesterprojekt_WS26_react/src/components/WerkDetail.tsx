@@ -1,6 +1,11 @@
 import type { Werk } from '../types'
 
-function WerkDetail({ werk }: { werk: Werk }) {
+type Props = {
+  werk: Werk
+  onDelete: (id: number) => void
+}
+
+function WerkDetail({ werk, onDelete }: Props) {
   return (
     <article className="werk-detail">
       <h3>
@@ -14,7 +19,9 @@ function WerkDetail({ werk }: { werk: Werk }) {
       <p>Rating: {'★'.repeat(werk.rating)}{'☆'.repeat(5 - werk.rating)}</p>
       <p>Gelesen/Gesehen: {werk.gelesen ? 'Ja' : 'Nein'}</p>
       <p>In Besitz: {werk.imBesitz ? 'Ja' : 'Nein'}</p>
-      <button type="button">Löschen</button>
+      <button type="button" onClick={() => onDelete(werk.id)}>
+        Löschen
+      </button>
     </article>
   )
 }

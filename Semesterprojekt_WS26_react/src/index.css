@@ -5,6 +5,13 @@
   background: #f7f7f8;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   margin: 0;
 }
@@ -12,5 +19,5 @@ body {
 #root {
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 16px 32px;
+  padding: 0 16px;
 }

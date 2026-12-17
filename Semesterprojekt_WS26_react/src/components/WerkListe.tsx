@@ -1,10 +1,24 @@
 import type { Werk } from '../types'
 
-function WerkListe({ werke }: { werke: Werk[] }) {
+type Props = {
+  werke: Werk[]
+  ausgewaehlteId: number | null
+  onSelect: (werk: Werk) => void
+}
+
+function WerkListe({ werke, ausgewaehlteId, onSelect }: Props) {
+  if (werke.length === 0) {
+    return <p>Kein Werk gefunden.</p>
+  }
+
   return (
     <ul className="werk-liste">
       {werke.map((werk) => (
-        <li key={werk.id}>
+        <li
+          key={werk.id}
+          onClick={() => onSelect(werk)}
+          className={werk.id === ausgewaehlteId ? 'ausgewaehlt' : undefined}
+        >
           <span aria-hidden="true">{werk.art === 'Buch' ? '📖' : '🎬'}</span>{' '}
           <strong>{werk.titel}</strong> · {werk.autor} · {werk.genre}
         </li>
