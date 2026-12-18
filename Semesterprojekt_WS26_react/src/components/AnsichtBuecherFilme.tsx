@@ -6,12 +6,20 @@ import type { Werk } from '../types'
 
 type Props = {
   werke: Werk[]
+  ausgewaehlteId: number | null
+  onSelect: (id: number) => void
   onDelete: (id: number) => void
+  onEdit: (werk: Werk) => void
 }
 
-function AnsichtBuecherFilme({ werke, onDelete }: Props) {
+function AnsichtBuecherFilme({
+  werke,
+  ausgewaehlteId,
+  onSelect,
+  onDelete,
+  onEdit,
+}: Props) {
   const [suchbegriff, setSuchbegriff] = useState('')
-  const [ausgewaehlteId, setAusgewaehlteId] = useState<number | null>(werke[0]?.id ?? null)
 
   const q = suchbegriff.trim().toLowerCase()
   const gefilterteWerke = werke
@@ -28,9 +36,11 @@ function AnsichtBuecherFilme({ werke, onDelete }: Props) {
         <WerkListe
           werke={gefilterteWerke}
           ausgewaehlteId={ausgewaehltesWerk?.id ?? null}
-          onSelect={(werk) => setAusgewaehlteId(werk.id)}
+          onSelect={(werk) => onSelect(werk.id)}
         />
-        {ausgewaehltesWerk && <WerkDetail werk={ausgewaehltesWerk} onDelete={onDelete} />}
+        {ausgewaehltesWerk && (
+          <WerkDetail werk={ausgewaehltesWerk} onDelete={onDelete} onEdit={onEdit} />
+        )}
       </div>
     </section>
   )

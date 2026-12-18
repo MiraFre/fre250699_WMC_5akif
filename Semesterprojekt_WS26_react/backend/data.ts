@@ -10,7 +10,7 @@ export type Werk = {
   art: 'Buch' | 'Film'
 }
 
-export const werke: Werk[] = [
+export const startwerke: Werk[] = [
   {
     id: 1,
     titel: 'The Lord of the Rings',
@@ -111,3 +111,5 @@ export const werke: Werk[] = [
     art: 'Buch',
   },
 ]
+
+export const werke: Werk[] = []

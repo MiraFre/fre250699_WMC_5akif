@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import AnsichtBuecherFilme from './components/AnsichtBuecherFilme'
 import AnsichtDatenauswertung from './components/AnsichtDatenauswertung'
-import AnsichtNeu from './components/AnsichtNeu'
+import WerkFormular from './components/WerkFormular'
 import type { Werk } from './types'
 
 const API_URL = 'http://localhost:8000'
@@ -12,6 +12,8 @@ function App() {
   const [aktiverTab, setAktiverTab] = useState<'buecherFilme' | 'datenauswertung' | 'neu'>(
     'buecherFilme',
   )
+  const [werkZumBearbeiten, setWerkZumBearbeiten] = useState<Werk | null>(null)
+  const [ausgewaehlteId, setAusgewaehlteId] = useState<number | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -47,9 +49,42 @@ function App() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       const gespeichertesWerk: Werk = await response.json()
       setWerkeListe((prev) => [...prev, gespeichertesWerk])
+      setAusgewaehlteId(gespeichertesWerk.id)
+      setWerkZumBearbeiten(null)
+      setAktiverTab('buecherFilme')
     } catch (error) {
       console.error('Werk konnte nicht angelegt werden:', error)
     }
+  }
+
+  async function handleUpdate(id: number, daten: Omit<Werk, 'id'>) {
+    try {
+      const response = await fetch(`${API_URL}/werke/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(daten),
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const gespeichertesWerk: Werk = await response.json()
+      setWerkeListe((prev) =>
+        prev.map((werk) => (werk.id === id ? gespeichertesWerk : werk)),
+      )
+      setAusgewaehlteId(gespeichertesWerk.id)
+      setWerkZumBearbeiten(null)
+      setAktiverTab('buecherFilme')
+    } catch (error) {
+      console.error('Werk konnte nicht aktualisiert werden:', error)
+    }
+  }
+
+  function handleEdit(werk: Werk) {
+    setWerkZumBearbeiten(werk)
+    setAktiverTab('neu')
+  }
+
+  function handleAbbrechen() {
+    setWerkZumBearbeiten(null)
+    setAktiverTab('buecherFilme')
   }
 
   async function handleDelete(id: number) {
@@ -57,6 +92,7 @@ function App() {
       const response = await fetch(`${API_URL}/werke/${id}`, { method: 'DELETE' })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       setWerkeListe((prev) => prev.filter((werk) => werk.id !== id))
+      setAusgewaehlteId((prev) => (prev === id ? null : prev))
     } catch (error) {
       console.error('Werk konnte nicht gelöscht werden:', error)
     }
@@ -65,14 +101,11 @@ function App() {
   const tabs = [
     { id: 'buecherFilme', label: 'Bücher/Filme' },
     { id: 'datenauswertung', label: 'Datenauswertung' },
-    { id: 'neu', label: 'Neu' },
+    { id: 'neu', label: '+' },
   ] as const
 
   return (
     <div className="app">
-      <header>
-        <h1>Heimbibliothek</h1>
-      </header>
       <div className="karten-bereich">
         <nav className="tabs" aria-label="Ansichten">
           {tabs.map((tab) => (
@@ -80,18 +113,38 @@ function App() {
               key={tab.id}
               type="button"
               className={`tab ${aktiverTab === tab.id ? 'aktiv' : ''}`}
-              onClick={() => setAktiverTab(tab.id)}
+              onClick={() => {
+                setWerkZumBearbeiten(null)
+                setAktiverTab(tab.id)
+              }}
             >
               {tab.label}
             </button>
           ))}
         </nav>
+        <header>
+          <h1>THE NOT AT ALL PUBLIC LIBRARY</h1>
+        </header>
         <main>
           {aktiverTab === 'buecherFilme' && (
-            <AnsichtBuecherFilme werke={werkeListe} onDelete={handleDelete} />
+            <AnsichtBuecherFilme
+              werke={werkeListe}
+              ausgewaehlteId={ausgewaehlteId}
+              onSelect={setAusgewaehlteId}
+              onDelete={handleDelete}
+              onEdit={handleEdit}
+            />
           )}
           {aktiverTab === 'datenauswertung' && <AnsichtDatenauswertung />}
-          {aktiverTab === 'neu' && <AnsichtNeu onAdd={handleAdd} />}
+          {aktiverTab === 'neu' && (
+            <WerkFormular
+              key={werkZumBearbeiten?.id ?? 'neu'}
+              werkZumBearbeiten={werkZumBearbeiten}
+              onAdd={handleAdd}
+              onUpdate={handleUpdate}
+              onAbbrechen={handleAbbrechen}
+            />
+          )}
         </main>
       </div>
     </div>

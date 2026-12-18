@@ -1,8 +1,18 @@
 :root {
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
   line-height: 1.5;
-  color: #1f2933;
-  background: #f7f7f8;
+  color: #1a1b1d;
+  background: #f3f2f0;
+
+  --text: #1a1b1d;
+  --grund: #f3f2f0;
+  --flaeche: #ffffff;
+  --feld: #eceae8;
+  --akzent: #e4572e;
+  --akzent-leicht: #fbe7e0;
+  --sekundaer: #6b6f76;
+  --platzhalter: #b8b5b1;
 }
 
 html,
@@ -17,7 +27,9 @@ body {
 }
 
 #root {
+  box-sizing: border-box;
   max-width: 900px;
+  height: 100%;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 24px 16px;
 }

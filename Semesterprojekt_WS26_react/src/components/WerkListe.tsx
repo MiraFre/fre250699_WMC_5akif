@@ -19,7 +19,9 @@ function WerkListe({ werke, ausgewaehlteId, onSelect }: Props) {
           onClick={() => onSelect(werk)}
           className={werk.id === ausgewaehlteId ? 'ausgewaehlt' : undefined}
         >
-          <span aria-hidden="true">{werk.art === 'Buch' ? '📖' : '🎬'}</span>{' '}
+          <span className="art-kuerzel" aria-hidden="true">
+            {werk.art === 'Buch' ? 'B' : 'F'}
+          </span>{' '}
           <strong>{werk.titel}</strong> · {werk.autor} · {werk.genre}
         </li>
       ))}
